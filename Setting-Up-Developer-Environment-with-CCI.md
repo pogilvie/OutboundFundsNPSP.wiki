@@ -14,4 +14,8 @@
 3. Working Salesforce [cli](https://developer.salesforce.com/tools/sfdxcli) installation
 
 ### Step
-1. 
+1. Source CCI environment 
+```
+pogilvie::~/Projects-> source cci/bin/activate
+(cci) pogilvie::~/Projects->
+```
