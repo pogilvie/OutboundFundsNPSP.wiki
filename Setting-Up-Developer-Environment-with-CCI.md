@@ -14,8 +14,11 @@
 3. Working Salesforce [cli](https://developer.salesforce.com/tools/sfdxcli) installation
 
 ### Steps
-1. Source CCI environment 
+1. Source CCI environment (Here cci is install in a directory in the ~/Projects directory
 ```
 pogilvie::~/Projects-> source cci/bin/activate
 (cci) pogilvie::~/Projects->
 ```
+
+2. Clone the OutboundFundsNPSP repo
+
