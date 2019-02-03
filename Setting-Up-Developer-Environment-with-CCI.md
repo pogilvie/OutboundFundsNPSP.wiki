@@ -2,9 +2,13 @@
 1. At the end of the process we should have a functional NPSP managed package installation.  NPSP opportunity record types should installed.
 2. At the end of the installation we should have a functional Outbound funds managed package installation.  Fields and formulas installed by the package should be visible to code on the target code.
 3. Source from outbound funds should be installed and ready for managed package development
+4. Should have a process to push source from a local git repo to to a target scratch org
+5. Should have a process to pull source from a target scratch org to a local git repo
 
 ### Assumptions
 * Developer is on a unix like environment (Mac or Linux)
 
 ### Prerequisites 
 1. Working [CCI](https://cumulusci.readthedocs.io/en/latest/tutorial.html) installation
+2. Working git installation
+3. Work Salesforce cli installation
