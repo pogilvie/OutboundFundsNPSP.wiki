@@ -15,10 +15,20 @@
 
 ### Steps
 1. Source CCI environment (Here cci is install in a directory in the ~/Projects directory
-```
+````
 pogilvie::~/Projects-> source cci/bin/activate
 (cci) pogilvie::~/Projects->
-```
+````
 
 2. Clone the OutboundFundsNPSP repo
+````
+(cci) pogilvie::~/Projects-> git clone https://github.com/pogilvie/OutboundFundsNPSP.git
+Cloning into 'OutboundFundsNPSP'...
+remote: Enumerating objects: 111, done.
+remote: Counting objects: 100% (111/111), done.
+remote: Compressing objects: 100% (66/66), done.
+remote: Total 290 (delta 73), reused 83 (delta 45), pack-reused 179
+Receiving objects: 100% (290/290), 48.70 KiB | 1.19 MiB/s, done.
+Resolving deltas: 100% (157/157), done.
+````
 
