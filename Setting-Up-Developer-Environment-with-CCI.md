@@ -13,7 +13,7 @@
 2. Working [git](https://git-scm.com) installation
 3. Working Salesforce [cli](https://developer.salesforce.com/tools/sfdxcli) installation
 
-### Step
+### Steps
 1. Source CCI environment 
 ```
 pogilvie::~/Projects-> source cci/bin/activate
