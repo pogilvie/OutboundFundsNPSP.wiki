@@ -10,5 +10,5 @@
 
 ### Prerequisites 
 1. Working [CCI](https://cumulusci.readthedocs.io/en/latest/tutorial.html) installation
-2. Working git installation
-3. Work Salesforce cli installation
+2. Working [git](https://git-scm.com) installation
+3. Work Salesforce [cli](https://developer.salesforce.com/tools/sfdxcli) installation
