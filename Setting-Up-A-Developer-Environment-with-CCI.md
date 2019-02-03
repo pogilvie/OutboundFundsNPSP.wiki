@@ -132,7 +132,7 @@ Checking the version!
 2019-02-03 14:56:36: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Recurring_Donations
 2019-02-03 14:56:52: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Relationships
 ````
-8. Attempt to build test factory class on scratch org
+8. Attempt to build test factory class on scratch org (with an without namespace)
 ````
 export user=OutboundFundsNPSP__dev
 ~/Projects/scratch/OutboundFundsNPSP-> make -e factory
@@ -140,9 +140,16 @@ sfdx force:source:deploy -p ./src/classes/Factory.cls -u OutboundFundsNPSP__dev
 PROJECT PATH             ERROR
 ───────────────────────  ──────────────────────────────────────────────────────────────────────────────────────
 src/classes/Factory.cls  DML requires SObject or SObject list type: outfundsnpspext__GAU_Expenditure__c (109:9)
-src/classes/Factory.cls  Invalid type: outfundsnpspext__GAU_Expenditure__c (104:9)
+src/classes/Factory.cls  Invalid type: **outfundsnpspext__GAU_Expenditure__c** (104:9)
 src/classes/Factory.cls  Variable does not exist: ex (111:16)
 make: *** [factory] Error 1
-````
 
+~/Projects/scratch/OutboundFundsNPSP-> make -e factory
+sfdx force:source:deploy -p ./src/classes/Factory.cls -u OutboundFundsNPSP__dev
+PROJECT PATH             ERROR
+───────────────────────  ─────────────────────────────────────────────────────────────────────
+src/classes/Factory.cls  Invalid type: **GAU_Expenditure__c** (104:9)
+src/classes/Factory.cls  Variable does not exist: ex (111:16)
+src/classes/Factory.cls  DML requires SObject or SObject list type: GAU_Expenditure__c (109:9)
+````
 
