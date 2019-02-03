@@ -32,3 +32,104 @@ Receiving objects: 100% (290/290), 48.70 KiB | 1.19 MiB/s, done.
 Resolving deltas: 100% (157/157), done.
 ````
 
+3. Check out a development branch
+````
+git checkout pogilvie-manage-disbursements-component
+Branch 'pogilvie-manage-disbursements-component' set up to track remote branch 'pogilvie-manage-disbursements-component' from 'origin'.
+Switched to a new branch 'pogilvie-manage-disbursements-component'
+````
+
+4. list cci orgs
+````
+cci org list
+Checking the version!
+org             default  scratch  days     expired  config_name     username
+--------------  -------  -------  -------  -------  --------------  -----------------------------
+beta                     *        1                 beta
+dev             *        *        27 of 7  *        dev             test-fonej9bhwvwy@example.com
+dev_namespaced           *        7                 dev_namespaced
+feature                  *        1                 feature
+release                  *        39 of 1  *        release         test-cv15nn0uxuml@example.com
+(cci) pogilvie: (pogilvie-manage-disbursements-component):~/Projects/scratch/OutboundFundsNPSP-> 
+````
+5. refresh dev if it's expired
+````
+cci org info dev
+Checking the version!
+The scratch org is expired
+Attempt to recreate the scratch org? [Y/n]:  
+Org config was refreshed, attempting to recreate scratch org
+2019-02-03 14:41:25: Creating scratch org with command sfdx force:org:create -f orgs/dev.json -n --durationdays 7 -a "OutboundFundsNPSP__dev" 
+2019-02-03 14:44:46: Successfully created scratch org: 00D3F00000011J6UAI, username: test-vyfgekns3vne@example.com
+2019-02-03 14:44:46: Getting scratch org info from Salesforce DX
+config_file: orgs/dev.json
+days: 7
+set_password: False
+scratch: True
+namespaced: False
+config_name: dev
+sfdx_alias: OutboundFundsNPSP__dev
+scratch_org_type: workspace
+org_id: 00D3F00000011J6
+username: test-vyfgekns3vne@example.com
+date_created: 2019-02-03 14:44:46.756748
+created: True
+instance_url: https://innovation-business-4593-dev-ed.cs92.my.salesforce.com/
+access_token: 00D3F00000011J6!AQEAQPM1.32eSDmdAPs1L_vMJgYfLohSH0SwgEivkmX0DezgPYmatZ0XvdUpz6xkrvhn2HwUa2.JOpeW69WjV_NTXeK.skPF
+password: None
+Org expires on Sun Feb 10 14:44:46 2019
+````
+6. Set dev as the default org
+````
+cci org default dev
+Checking the version!
+dev is now the default org
+````
+
+7. Run the dev_org flow (takes about 45min to run)
+````
+cci flow run dev_org
+Checking the version!
+2019-02-03 14:56:18: ---------------------------------------
+2019-02-03 14:56:18: Initializing flow: dev_org
+2019-02-03 14:56:18: ---------------------------------------
+2019-02-03 14:56:18: 
+2019-02-03 14:56:18: Verifying and refreshing credentials for target org dev
+2019-02-03 14:56:18: Getting scratch org info from Salesforce DX
+2019-02-03 14:56:26: Flow Description: Set up an org as a development environment for unmanaged metadata
+2019-02-03 14:56:26: Steps:
+2019-02-03 14:56:26:   (Flow) dependencies: Deploy dependencies to prepare the org environment for the package metadata
+2019-02-03 14:56:26:   (Flow) deploy_unmanaged: Deploy the unmanaged metadata from the package
+2019-02-03 14:56:26:   (Flow) config_dev: Configure an org for use as a dev org after package metadata is deployed
+2019-02-03 14:56:26: Organization:
+2019-02-03 14:56:26:   Username: test-vyfgekns3vne@example.com
+2019-02-03 14:56:26:     Org Id: 00D3F00000011J6
+2019-02-03 14:56:26: ---------------------------------------
+2019-02-03 14:56:26: Initializing flow: dependencies
+2019-02-03 14:56:26: ---------------------------------------
+2019-02-03 14:56:26: 
+2019-02-03 14:56:26: Flow Description: Deploy dependencies to prepare the org environment for the package metadata
+2019-02-03 14:56:26: Steps:
+2019-02-03 14:56:26:   update_dependencies: Installs all dependencies in project__dependencies into the target org
+2019-02-03 14:56:26:   deploy_pre: Deploys all metadata bundles under unpackaged/pre/
+2019-02-03 14:56:26: Organization:
+2019-02-03 14:56:26:   Username: test-vyfgekns3vne@example.com
+2019-02-03 14:56:26:     Org Id: 00D3F00000011J6
+2019-02-03 14:56:26: Options:
+2019-02-03 14:56:26:   dependencies: [OrderedDict([('github', 'https://github.com/SalesforceFoundation/Cumulus')]), OrderedDict([('github', 'https://github.com/SalesforceFoundation/OutboundFunds')])]
+2019-02-03 14:56:26:   namespaced_org: False
+2019-02-03 14:56:26:   purge_on_delete: True
+2019-02-03 14:56:26:   include_beta: False
+2019-02-03 14:56:26: 
+2019-02-03 14:56:26: Running task: update_dependencies
+2019-02-03 14:56:26: Beginning task: UpdateDependencies
+2019-02-03 14:56:26: 
+2019-02-03 14:56:26: Preparing static dependencies map
+2019-02-03 14:56:26: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Cumulus
+2019-02-03 14:56:34: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Households
+2019-02-03 14:56:35: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Contacts_and_Organizations
+2019-02-03 14:56:36: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Recurring_Donations
+2019-02-03 14:56:52: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Relationships
+````
+
+
