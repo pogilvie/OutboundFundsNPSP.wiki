@@ -86,8 +86,9 @@ Checking the version!
 dev is now the default org
 ````
 
-7. Run the dev_org flow (takes about 45min to run)
+7. checkout master and run the dev_org flow (takes about 45min to run)
 ````
+git checkout master
 cci flow run dev_org
 Checking the version!
 2019-02-03 14:56:18: ---------------------------------------
@@ -130,6 +131,18 @@ Checking the version!
 2019-02-03 14:56:35: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Contacts_and_Organizations
 2019-02-03 14:56:36: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Recurring_Donations
 2019-02-03 14:56:52: Processing dependencies from Github repo https://github.com/SalesforceFoundation/Relationships
+````
+8. Attempt to build test factory class on scratch org
+````
+export user=OutboundFundsNPSP__dev
+~/Projects/scratch/OutboundFundsNPSP-> make -e factory
+sfdx force:source:deploy -p ./src/classes/Factory.cls -u OutboundFundsNPSP__dev
+PROJECT PATH             ERROR
+───────────────────────  ──────────────────────────────────────────────────────────────────────────────────────
+src/classes/Factory.cls  DML requires SObject or SObject list type: outfundsnpspext__GAU_Expenditure__c (109:9)
+src/classes/Factory.cls  Invalid type: outfundsnpspext__GAU_Expenditure__c (104:9)
+src/classes/Factory.cls  Variable does not exist: ex (111:16)
+make: *** [factory] Error 1
 ````
 
 
