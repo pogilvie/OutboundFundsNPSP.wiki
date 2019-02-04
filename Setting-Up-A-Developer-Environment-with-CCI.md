@@ -153,4 +153,4 @@ src/classes/Factory.cls  Variable does not exist: ex (111:16)
 src/classes/Factory.cls  DML requires SObject or SObject list type: GAU_Expenditure__c (109:9)
 ````
 
-
+![GAU_ExpenditureCustomObject.png](https://github.com/pogilvie/LightningExamples/blob/master/images/GAU_ExpenditureCustomObject.png)
